@@ -1,0 +1,63 @@
+# Tools are resolved from Maven when a task runs, so they don't end up on the module's classpath.
+# Update their versions here.
+tasks:
+  ktfmtCheck:
+    action: !org.thunderbird.codequality.runKtfmt
+      sourceDir: ${module.rootDir}/src
+      testDir: ${module.rootDir}/test
+      ktfmtClasspath:
+        - com.facebook:ktfmt:0.64
+      check: true
+
+  ktfmtFormat:
+    action: !org.thunderbird.codequality.runKtfmt
+      sourceDir: ${module.rootDir}/src
+      testDir: ${module.rootDir}/test
+      ktfmtClasspath: ${tasks.ktfmtCheck.action.ktfmtClasspath}
+      check: false
+
+  detekt:
+    action: !org.thunderbird.codequality.runDetekt
+      sourceDir: ${module.rootDir}/src
+      testDir: ${module.rootDir}/test
+      detektClasspath:
+        - io.gitlab.arturbosch.detekt:detekt-cli:1.23.8
+      configFile: ${project.rootDir}/config/detekt.yml
+      baselineFile: ${module.rootDir}/detekt-baseline.xml
+      report: ${taskOutputDir}/detekt.xml
+      createBaseline: false
+
+  detektBaseline:
+    action: !org.thunderbird.codequality.runDetekt
+      sourceDir: ${module.rootDir}/src
+      testDir: ${module.rootDir}/test
+      detektClasspath: ${tasks.detekt.action.detektClasspath}
+      configFile: ${tasks.detekt.action.configFile}
+      baselineFile: ${tasks.detekt.action.baselineFile}
+      report: ${taskOutputDir}/detekt.xml
+      createBaseline: true
+
+  coverageReport:
+    action: !org.thunderbird.codequality.koverReport
+      sourceDir: ${module.rootDir}/src
+      classes:
+        from: ${module.self}
+        kind: classes
+      koverClasspath:
+        - org.jetbrains.kotlinx:kover-cli:0.9.11
+      # Inside the build folder, next to the coverage the Kover agent records during `./kotlin test`.
+      outputDir: ${taskOutputDir}
+
+checks:
+  - name: ktfmt
+    performedBy: ktfmtCheck
+  - name: detekt
+    performedBy: detekt
+
+commands:
+  - name: formatKotlin
+    performedBy: ktfmtFormat
+  - name: updateDetektBaseline
+    performedBy: detektBaseline
+  - name: coverageReport
+    performedBy: coverageReport

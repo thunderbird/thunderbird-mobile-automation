@@ -1,0 +1,91 @@
+name: Label sync
+
+# Read-only: checks the label config and reports what `bin/label-sync apply` would change.
+# Changes are applied from a maintainer's machine, so this workflow never needs write access to other repos.
+
+on:
+  pull_request:
+    paths: &paths
+      - labels/**
+      - bots/label-sync/**
+      - build-logic/**
+      - config/**
+      - bots/stale-pr-reminder/config.yml
+      - bin/label-sync
+      - project.yaml
+      - libs.versions.toml
+      - kotlin
+      - .github/workflows/label-sync.yml
+  push:
+    branches: [main]
+    paths: *paths
+  schedule:
+    # Mondays 06:00 UTC: fails when a repo drifted from the config (e.g. a label edited in the GitHub UI).
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: label-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KOTLIN_CLI_NO_WELCOME_BANNER: "1"
+
+jobs:
+  test:
+    name: Test and lint
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/JetBrains/Kotlin
+          key: kotlin-${{ runner.os }}-${{ hashFiles('kotlin', 'project.yaml', 'libs.versions.toml', '**/module.yaml', 'build-logic/**/plugin.yaml') }}
+          restore-keys: kotlin-${{ runner.os }}-
+
+      # Tests, detekt and ktfmt.
+      - name: Check
+        run: ./kotlin --log-level=warn check -m label-sync
+
+      # Coverage of the tests above, in the job summary.
+      - name: Coverage
+        run: ./kotlin --log-level=warn do coverageReport -m label-sync
+
+  report:
+    name: Check and plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Reads labels of public repos and counts issues per label; no write access.
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/JetBrains/Kotlin
+          key: kotlin-${{ runner.os }}-${{ hashFiles('kotlin', 'project.yaml', 'libs.versions.toml', '**/module.yaml', 'build-logic/**/plugin.yaml') }}
+          restore-keys: kotlin-${{ runner.os }}-
+
+      - name: Check config
+        id: check
+        run: bin/label-sync check
+
+      # Plan and unmanaged write their reports to the job summary.
+      - name: Plan
+        run: bin/label-sync plan ${{ github.event_name == 'schedule' && '--fail-on-drift' || '' }}
+
+      - name: Unmanaged labels
+        # Also when the plan found drift, but not when the config is invalid.
+        if: ${{ !cancelled() && steps.check.outcome == 'success' }}
+        run: bin/label-sync unmanaged

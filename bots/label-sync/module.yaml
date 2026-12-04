@@ -1,0 +1,46 @@
+product: jvm/app
+
+settings:
+  kotlin:
+    serialization: enabled
+  jvm:
+    mainClass: org.thunderbird.labelsync.MainKt
+    test:
+      extraEnvironment:
+        # The toolchain selects tests by scanning the class path. TestBalloon skips such runs as "another engine's"
+        # unless include patterns are set (its Gradle plugin sets them); '*' selects every test.
+        TESTBALLOON_INCLUDE_PATTERNS: "*"
+
+dependencies:
+  - $kotlin.serialization.json
+  - $libs.clikt.core
+  - $libs.kaml
+  - $libs.ktor.client.core
+  - $libs.ktor.client.java
+  - $libs.ktor.client.content.negotiation
+  - $libs.ktor.serialization.kotlinx.json
+  # Ktor logs through SLF4J; label-sync reports through its own output, so drop those logs.
+  - $libs.slf4j.nop
+
+test-dependencies:
+  - $libs.ktor.client.mock
+  - $libs.testBalloon.framework.core
+  - $libs.assertk
+
+test-settings:
+  # TestBalloon instead of JUnit Jupiter: its engine runs on the JUnit Platform.
+  junit: none
+  kotlin:
+    # TestBalloon's compiler plugin registers the test suites; it only applies to test code.
+    compilerPlugins:
+      - id: de.infix.testBalloon
+        dependency: $libs.testBalloon.compiler.plugin
+
+# ktfmt and detekt checks, coverage reports (build-logic/code-quality).
+plugins:
+  code-quality: enabled
+
+# Records coverage during the tests: attaches Kover's agent to the test JVM.
+# Reports come from `./kotlin do coverageReport`, which counts main classes only.
+mavenPlugins:
+  kover-maven-plugin.instrumentation: enabled

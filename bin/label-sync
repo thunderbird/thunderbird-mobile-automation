@@ -1,0 +1,23 @@
+#!/bin/bash
+# Runs label-sync from anywhere: bin/label-sync plan, or link it onto PATH
+# (ln -s "$PWD/bin/label-sync" ~/.local/bin/label-sync).
+# The Kotlin Toolchain rebuilds it when the code changed and provides the JDK.
+set -euo pipefail
+
+SCRIPT_PATH="${BASH_SOURCE[0]}"
+while [[ -L "$SCRIPT_PATH" ]]; do # follow a PATH symlink back to the checkout
+    TARGET="$(readlink "$SCRIPT_PATH")"
+    if [[ "$TARGET" == /* ]]; then SCRIPT_PATH="$TARGET"; else SCRIPT_PATH="$(dirname "$SCRIPT_PATH")/$TARGET"; fi
+done
+ROOT="$(cd -- "$(dirname "$SCRIPT_PATH")/.." && pwd -P)"
+
+# Use the gh login when no token is set; an explicit GITHUB_TOKEN (as in CI) wins.
+if [[ -z "${GITHUB_TOKEN:-}" ]] && command -v gh >/dev/null 2>&1; then
+    GITHUB_TOKEN="$(gh auth token 2>/dev/null || true)"
+    export GITHUB_TOKEN
+fi
+
+# The config paths (labels/, bots/stale-pr-reminder/config.yml) are relative to the checkout.
+# --log-level=warn keeps build messages out of the report.
+cd "$ROOT"
+exec ./kotlin --log-level=warn run -m label-sync -- "$@"

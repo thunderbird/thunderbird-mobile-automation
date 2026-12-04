@@ -1,0 +1,110 @@
+# Android team: the Android app, the shared mobile components, their translations and tooling.
+team: Android
+
+# Issue kinds are GitHub issue types (Bug, Feature, Task, Milestone), not labels.
+issue-types: true
+
+repos:
+  thunderbird/thunderbird-android: [base, triage, areas, docs, l10n, feature-kind, platforms, deps-gradle, deps-pip, android-app]
+  thunderbird/thunderbird-mobile-components: [base, triage, areas, docs, l10n, feature-kind, platforms, platform-web, deps-gradle, deps-kotlin-toolchain] # drop deps-gradle after the Kotlin Toolchain cutover
+  thunderbird/thunderbird-android-l10n: [base, docs, l10n, feature-kind]
+  thunderbird/thunderbird-mobile-components-l10n: [base, docs, l10n, feature-kind]
+  thunderbird/thunderbird-mobile-weblate: [base, docs, feature-kind, deps-gradle, deps-kotlin-toolchain] # drop deps-gradle after the Kotlin Toolchain cutover
+  thunderbird/thunderbird-mobile-automation: [base, docs, feature-kind, deps-uv, deps-kotlin-toolchain]
+
+groups:
+  platforms:
+    - name: "type: platform (android)"
+      color: a4c639
+      description: Issues related to Android platform changes
+    - name: "type: platform (iOS)"
+      color: a4c639
+      description: Issues related to iOS platform changes
+    - name: "type: platform (jvm)"
+      color: a4c639
+      description: Issues related to JVM platform changes
+
+  # Only the mobile components target the web.
+  platform-web:
+    - name: "type: platform (web)"
+      color: a4c639
+      description: Issues related to web platform changes
+
+  deps-gradle:
+    - name: "type: gradle"
+      color: "000000"
+      description: Gradle dependency updates
+  deps-pip:
+    - name: "type: pip"
+      color: "000000"
+      description: Python pip dependency updates
+  deps-uv:
+    - name: "type: uv"
+      color: "000000"
+      description: Python uv dependency updates
+  deps-kotlin-toolchain:
+    - name: "type: kotlin toolchain"
+      color: "000000"
+      description: Kotlin Toolchain dependency updates
+
+  # thunderbird-android workflows depend on these.
+  android-app:
+    - name: "report: include"
+      color: 7ead2e
+      description: Include changes in user-facing reports.
+    - name: "report: exclude"
+      color: 6a737d
+      description: Exclude changes from user-facing reports (internal, minor, or not relevant to users).
+    - name: "report: highlight"
+      color: e3b341
+      description: Highlight changes (major feature, breaking, or noticeable to users) in user-facing reports.
+    - name: feature-flag
+      color: fef2c0
+      description: "Changes guarded by a feature flag. Please add a comment stating the name: \"feature-flag: abc\""
+    - name: l10n-typo-fix
+      color: f47ab2
+      description: Typo-only localization fixes eligible to bypass CI checks.
+    - name: "merge block: soft freeze"
+      color: e32103
+      description: "PR to main is blocked: risky code or feature flag enablement must wait until soft freeze lifts."
+    - name: "pr-sentinel: needs updates"
+      color: "554404"
+      description: Pull request flagged by PR Sentinel for not following guidelines.
+    - name: "pr-sentinel: ready for review"
+      color: 33d091
+      description: Passed all automated PR Sentinel checks. Ready for maintainer review.
+
+# Old name -> new name, in repos that manage the new name. Renaming keeps the label on issues and PRs.
+renames:
+  "type: platform": "type: platform (android)"
+  "Out of scope": "status: out of scope"
+  "Follow up: Close me": "status: close candidate"
+  "qa: worksforme": "status: works for me"
+  "started-paused": "status: paused"
+  # GitHub and Dependabot defaults
+  dependencies: "type: dependency"
+  github_actions: "type: github actions"
+  documentation: "type: documentation"
+  help wanted: "status: help wanted"
+  wontfix: "status: wontfix"
+  enhancement: "type: enhancement"
+  java: "type: gradle" # Dependabot's label for Gradle updates
+  "python:uv": "type: uv"
+
+# Issues with the label get the issue type, then the label is deleted.
+to-issue-type:
+  "type: bug": Bug
+  bug: Bug
+  "type: feature request": Feature
+  "type: task": Task
+  "type: epic": Milestone
+
+retired:
+  # GitHub defaults: use the "duplicate" close reason and "status: needs information" instead.
+  - name: duplicate
+  - name: invalid
+  - name: question
+
+unmanaged-exceptions:
+  - rls
+  - github-sosf # left alone for now

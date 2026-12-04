@@ -1,0 +1,11 @@
+modules:
+  - bots/label-sync
+  - build-logic/code-quality
+
+# Local Kotlin Toolchain plugins: ktfmt and detekt checks, Kover coverage reports.
+plugins:
+  - ./build-logic/code-quality
+
+mavenPlugins:
+  # Coverage: the instrumentation goal attaches Kover's agent to the test JVM (through Maven's argLine).
+  - org.jetbrains.kotlinx:kover-maven-plugin:0.9.11

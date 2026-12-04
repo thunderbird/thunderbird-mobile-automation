@@ -5,6 +5,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Labels are managed by label-sync (labels/); without these, Dependabot adds its own defaults.
+    labels:
+      - "type: dependency"
+      - "type: uv"
     groups:
       python:
         patterns: ["*"]
@@ -13,6 +17,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    labels:
+      - "type: dependency"
+      - "type: github actions"
     groups:
       actions:
         patterns: ["*"]

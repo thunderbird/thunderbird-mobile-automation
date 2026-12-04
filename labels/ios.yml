@@ -1,0 +1,46 @@
+# iOS team: the iOS app.
+team: iOS
+
+# Issue kinds are labels here.
+issue-types: false
+
+repos:
+  thunderbird/thunderbird-ios: [base, triage, areas, docs, l10n, issue-kinds, feature-kind, platform, deps-swift, ios-app]
+
+groups:
+  issue-kinds:
+    - name: "type: bug"
+      color: e74c3c
+      description: Something is causing incorrect behavior or errors
+    - name: "type: epic"
+      color: f180c5
+      description: A major feature or initiative
+    - name: "type: task"
+      color: bcbe7c
+      description: General tasks or to-dos
+
+  platform:
+    - name: "type: platform"
+      color: a4c639
+      description: Issues related to iOS platform changes
+
+  deps-swift:
+    - name: "type: swift package"
+      color: "000000"
+      description: Swift package updates
+
+  ios-app:
+    - name: "task: uplift to beta"
+      color: bfbedf
+      description: Uplift to the beta branch
+    - name: "task: uplift to release"
+      color: 7429d7
+      description: Uplift to the release branch
+
+# Old name -> new name. Renaming keeps the label on issues and PRs.
+renames:
+  enhancement: "type: enhancement"
+
+unmanaged-exceptions:
+  - rls
+  - github-sosf # left alone for now

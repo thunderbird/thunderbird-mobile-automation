@@ -1,0 +1,140 @@
+# Label groups both teams use. A repo gets a group's labels by listing the group in its team file.
+# Names are case-insensitive on GitHub; colors are 6-digit hex without '#'.
+
+groups:
+  # Every repo. stale-pr-reminder depends on tb-team, the priority labels and "status: blocked".
+  base:
+    - name: "priority: urgent"
+      color: d93f0b
+      description: Urgent issues that require immediate attention
+    - name: "priority: high"
+      color: fbca04
+      description: High priority issues that need to be addressed soon
+    - name: "priority: medium"
+      color: 0e8a16
+      description: Medium priority issues that can wait, but should be addressed
+    - name: "priority: low"
+      color: 004f9b
+      description: Low priority issues that can be addressed later
+    - name: tb-team
+      color: 1373d9 # Thunderbird brand primary
+      description: Tasks and features handled by project maintainers
+    - name: "status: blocked"
+      color: aa4e48
+      description: The issue is blocked on some external factor that needs to be resolved first
+    - name: "status: help wanted"
+      color: bfe5bf
+      description: Issues seeking help from the community
+    - name: "status: wontfix"
+      color: ffffff
+      description: Issues that are not going to be addressed
+    - name: "pr: stacked"
+      color: d70060
+      description: Must be used on a PR that is stacked on top of other(s)
+    - name: good first issue
+      color: 6060de
+      description: Ideal for newcomers to start contributing
+    - name: "type: crash"
+      color: b60205
+      description: Issues that involve fixing a crash or ANR
+    - name: "type: dependency"
+      color: c6e4f0
+      description: Project dependencies
+    - name: "type: github actions"
+      color: "000000"
+      description: Pull requests that update GitHub Actions code
+
+  # Repos with user-reported issues. The needinfo workflows depend on
+  # "status: needs information" and "status: answered".
+  triage:
+    - name: unconfirmed
+      color: "504754"
+      description: Newly reported issues awaiting triage or confirmation
+    - name: "status: answered"
+      color: a6e5fd
+      description: The issue was answered and is waiting for maintainer review
+    - name: "status: needs information"
+      color: fef2c0
+      description: Needs more information to proceed
+    - name: "status: needs design"
+      color: ffe4e1
+      description: Issues requiring design decisions or inputs
+    - name: "status: needs specification"
+      color: d5eef9
+      description: Issues requiring further specification or clarification
+    - name: "status: needs work"
+      color: e99695
+      description: Issues that are pending further action or development
+    - name: "status: verified"
+      color: c2e0c6
+      description: The issue has been verified as fixed
+    - name: "status: out of scope"
+      color: 4a3886
+      description: Feature or change request outside of the scope of the project
+    - name: "status: close candidate"
+      color: b94bae
+      description: Issue that can't be reproduced or with missing information
+    - name: "status: works for me"
+      color: 1b92d0
+      description: QA was unable to recreate
+    - name: "status: paused"
+      color: a20b43
+      description: Ticket that has been started but paused due to priority changes
+
+  # Topics. Issue kinds (bug, feature, task, epic) are issue types or team-specific labels.
+  areas:
+    - name: "type: accessibility"
+      color: 60bf0d
+      description: Issues related to improving accessibility for all users
+    - name: "type: architecture"
+      color: 64b6e9
+      description: Architecture of the project and high level design
+    - name: "type: community"
+      color: aaaaaa
+      description: Work done by or with community contributors
+    - name: "type: developer experience"
+      color: e97d39
+      description: Issues to improve the developer experience
+    - name: "type: maintenance"
+      color: aaaaaa
+      description: Upkeep work such as refactoring, cleanup and dependency or build housekeeping
+    - name: "type: performance"
+      color: e5adae
+      description: Speed, memory usage or efficiency issues
+    - name: "type: regression"
+      color: f91d54
+      description: A feature that previously worked and is broken in a new release
+    - name: "type: security"
+      color: ffdfba
+      description: Issues related to security vulnerabilities
+    - name: "type: third-party integration"
+      color: d8eae1
+      description: Integration with external services or platforms.
+    - name: "type: UI/UX"
+      color: d4c5f9
+      description: Visual or UX design issues
+
+  docs:
+    - name: "type: documentation"
+      color: a9f8be
+      description: Improvements or additions to documentation
+
+  l10n:
+    - name: "type: translation"
+      color: 2eccaa
+      description: Translation related issues
+
+  # What kind of feature work an issue is (on Android, used with the Feature issue type).
+  feature-kind:
+    - name: "type: new feature"
+      color: a2eeef
+      description: A capability the app doesn't have yet
+    - name: "type: enhancement"
+      color: a2eeef
+      description: Improves an existing feature
+    - name: "type: parity"
+      color: a2eeef
+      description: Matches what another Thunderbird app (desktop, Android, iOS) already does
+    - name: "type: polish"
+      color: a2eeef
+      description: Small refinements to look, wording or flow

@@ -1,0 +1,3 @@
+product: jvm/amper-plugin
+
+description: Code quality for Kotlin modules - ktfmt, detekt and Kover coverage reports.

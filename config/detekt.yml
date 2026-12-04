@@ -1,0 +1,11 @@
+# detekt settings on top of its defaults, for every Kotlin module (build-logic/code-quality).
+
+naming:
+  InvalidPackageDeclaration:
+    # The Kotlin Toolchain puts sources directly in src/ and test/, without package folders.
+    active: false
+
+complexity:
+  TooManyFunctions:
+    # An API client implements one function per endpoint of its interface.
+    ignoreOverridden: true
