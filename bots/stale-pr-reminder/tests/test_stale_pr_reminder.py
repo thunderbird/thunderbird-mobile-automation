@@ -257,7 +257,15 @@ def test_message_only_contains_its_teams():
 
     body = build_message(CONFIG, [android, ios], teams=[IOS]).content()["body"]
     assert "iOS (1)" in body and "Android" not in body
-    assert "(1)" in body.splitlines()[0]
+    assert body.splitlines()[0] == "⏰ iOS stale PR reviews (1)"
+    html = build_message(CONFIG, [android, ios], teams=[IOS]).content()["formatted_body"]
+    assert html.startswith("<hr><h3>⏰ iOS stale PR reviews (1)</h3>")
+
+    heading = build_message(CONFIG, [android, ios]).content()["body"].splitlines()[0]
+    assert heading == "⏰ Android & iOS stale PR reviews (2)"
+
+    empty = build_message(CONFIG, [], teams=[IOS]).content()["body"]
+    assert empty == "No stale iOS PR reviews today 🎉"
 
 
 def test_unlabeled_prs_split_into_collaborators_and_community():

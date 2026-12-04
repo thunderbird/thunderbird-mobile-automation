@@ -16,6 +16,11 @@ def _days(value: float) -> str:
     return f"{days} working day{'s' if days != 1 else ''}"
 
 
+def _team_names(teams: list[Team]) -> str:
+    names = [team.name for team in teams]
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} & {names[-1]}"
+
+
 def _sorted_by_team(teams: list[Team], pulls: list[StalePullRequest]):
     for team in teams:
         team_pulls = [p for p in pulls if p.team.name == team.name]
@@ -35,12 +40,14 @@ def build_message(
     names = {team.name for team in teams}
     pulls = [p for p in pulls if p.team.name in names]
     if not pulls:
-        text = "No stale PR reviews today 🎉"
+        text = f"No stale {_team_names(teams)} PR reviews today 🎉"
         return MatrixMessage(body=text, formatted_body=escape(text), msgtype="m.notice")
 
     mentions: list[str] = []
-    text_lines = [f"⏰ Stale PR reviews ({len(pulls)})"]
-    html_parts = [f"<h3>⏰ Stale PR reviews ({len(pulls)})</h3>"]
+    heading = f"⏰ {_team_names(teams)} stale PR reviews ({len(pulls)})"
+    text_lines = [heading]
+    # Clients stack consecutive messages from one sender; the rule marks where this one starts.
+    html_parts = [f"<hr><h3>{escape(heading)}</h3>"]
 
     def reviewer_markup(login: str, is_team: bool, mention: bool) -> tuple[str, str]:
         matrix_id = None if is_team or not mention else (matrix_users or {}).get(login.lower())

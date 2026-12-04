@@ -40,11 +40,14 @@ called "GitHub Actions", uploads its encryption keys, and stores the credentials
 
 ## 4. Connect the room
 
-1. Add the room ID (`!abc…:server`, from Element's *Room settings → Advanced*) as a secret:
+1. Add each room ID (`!abc…:server`, from Element's *Room settings → Advanced*) as a secret. The
+   stale PR reminder posts Android and Shared PRs to one room and iOS PRs to another:
    ```sh
-   gh secret set MATRIX_ROOM_ID_STALE_PR_REMINDER --env matrix
+   gh secret set MATRIX_ROOM_STALE_PR_ANDROID --env matrix
+   gh secret set MATRIX_ROOM_STALE_PR_IOS --env matrix
    ```
-2. Invite the bot to the room. It accepts the invite on its first run.
+   Which team goes to which room is set by `room_env` in the bot's `config.yml`.
+2. Invite the bot to each room. It accepts the invite on its first run.
 
 The bot refuses to post to a room that isn't encrypted.
 
@@ -84,7 +87,8 @@ All secrets belong to the `matrix` environment.
 | `MATRIX_ACCESS_TOKEN` | `tb-matrix-setup` | Authentication |
 | `MATRIX_ACCOUNT_PICKLE` | `tb-matrix-setup` | The device's encryption identity |
 | `MATRIX_PICKLE_KEY` | `tb-matrix-setup` | Decrypts `MATRIX_ACCOUNT_PICKLE` |
-| `MATRIX_ROOM_ID_STALE_PR_REMINDER` | you | Room the stale PR reminder posts to |
+| `MATRIX_ROOM_STALE_PR_ANDROID` | you | Room for Android and Shared stale PRs |
+| `MATRIX_ROOM_STALE_PR_IOS` | you | Room for iOS stale PRs |
 | `MATRIX_USERS` | you (optional) | GitHub login → Matrix ID for @mentions |
 
 `GITHUB_TOKEN` comes from the workflow itself. The bots only read public repos.
