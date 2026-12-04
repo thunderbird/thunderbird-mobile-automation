@@ -41,7 +41,8 @@ called "GitHub Actions", uploads its encryption keys, and stores the credentials
 ## 4. Connect the room
 
 1. Add each room ID (`!abc…:server`, from Element's *Room settings → Advanced*) as a secret. The
-   stale PR reminder posts Android and Shared PRs to one room and iOS PRs to another:
+   stale PR reminder posts Android PRs (including the shared repos) to one room and iOS PRs to
+   another:
    ```sh
    gh secret set MATRIX_ROOM_STALE_PR_ANDROID --env matrix
    gh secret set MATRIX_ROOM_STALE_PR_IOS --env matrix
@@ -87,7 +88,7 @@ All secrets belong to the `matrix` environment.
 | `MATRIX_ACCESS_TOKEN` | `tb-matrix-setup` | Authentication |
 | `MATRIX_ACCOUNT_PICKLE` | `tb-matrix-setup` | The device's encryption identity |
 | `MATRIX_PICKLE_KEY` | `tb-matrix-setup` | Decrypts `MATRIX_ACCOUNT_PICKLE` |
-| `MATRIX_ROOM_STALE_PR_ANDROID` | you | Room for Android and Shared stale PRs |
+| `MATRIX_ROOM_STALE_PR_ANDROID` | you | Room for Android stale PRs (including the shared repos) |
 | `MATRIX_ROOM_STALE_PR_IOS` | you | Room for iOS stale PRs |
 | `MATRIX_USERS` | you (optional) | GitHub login → Matrix ID for @mentions |
 

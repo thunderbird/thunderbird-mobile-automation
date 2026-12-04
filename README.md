@@ -33,7 +33,8 @@ uv run ruff check . && uv run ruff format .
 
 Every weekday at 16:00 UTC (the overlap of Berlin and Vancouver working hours) it posts the
 PRs whose requested reviewers haven't responded to encrypted Matrix rooms, grouped by team, with
-@mentions: Android and Shared PRs go to one room, iOS PRs to another.
+@mentions: Android PRs (including the shared components and Weblate repos) go to one room, iOS
+PRs to another.
 
 - **Stale:** a requested reviewer has been pending for `stale_after_working_days` (Mon–Fri)
   since they were (re-)requested. Only approving, requesting changes or a re-request ends or

@@ -63,15 +63,11 @@ teams:
     repos:
       - thunderbird/thunderbird-android
       - thunderbird/thunderbird-android-l10n
+      - thunderbird/thunderbird-mobile-components
+      - thunderbird/thunderbird-mobile-components-l10n
+      - thunderbird/thunderbird-mobile-weblate
   - name: iOS
     emoji: "🍎"
     room_env: MATRIX_ROOM_STALE_PR_IOS
     repos:
       - thunderbird/thunderbird-ios
-  - name: Shared
-    emoji: "🧩"
-    room_env: MATRIX_ROOM_STALE_PR_ANDROID
-    repos:
-      - thunderbird/thunderbird-mobile-components
-      - thunderbird/thunderbird-mobile-components-l10n
-      - thunderbird/thunderbird-mobile-weblate
