@@ -17,7 +17,7 @@ def _days(value: float) -> str:
 
 
 def _team_names(teams: list[Team]) -> str:
-    names = [team.name for team in teams]
+    names = [team.title for team in teams]
     return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} & {names[-1]}"
 
 
@@ -89,8 +89,11 @@ def build_message(
         )
 
     for team, team_pulls in _sorted_by_team(teams, pulls):
-        text_lines += ["", f"{team.title} ({len(team_pulls)})"]
-        html_parts.append(f"<h4>{escape(team.title)} ({len(team_pulls)})</h4>")
+        text_lines.append("")
+        # A single team is already named in the title.
+        if len(teams) > 1:
+            text_lines.append(f"{team.title} ({len(team_pulls)})")
+            html_parts.append(f"<h4>{escape(team.title)} ({len(team_pulls)})</h4>")
         sections = [(title, [p for p in team_pulls if p.section == title]) for title in SECTIONS]
         for title, section_pulls in sections:
             if not section_pulls:

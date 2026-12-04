@@ -256,7 +256,8 @@ def test_message_only_contains_its_teams():
     ios = evaluate_pull(CONFIG, "thunderbird/thunderbird-ios", make_pull(number=2), timeline, now)
 
     body = build_message(CONFIG, [android, ios], teams=[IOS]).content()["body"]
-    assert "iOS (1)" in body and "Android" not in body
+    assert "Android" not in body
+    assert "iOS (1)" not in body  # no team heading: the title names the only team
     assert body.splitlines()[0] == "⏰ iOS stale PR reviews (1)"
     html = build_message(CONFIG, [android, ios], teams=[IOS]).content()["formatted_body"]
     assert html.startswith("<hr><h3>⏰ iOS stale PR reviews (1)</h3>")
@@ -266,6 +267,12 @@ def test_message_only_contains_its_teams():
 
     empty = build_message(CONFIG, [], teams=[IOS]).content()["body"]
     assert empty == "No stale iOS PR reviews today 🎉"
+
+    apple = Team("iOS", IOS.repos, emoji="🍎")
+    config = Config(teams=[ANDROID, apple])
+    ios = evaluate_pull(config, "thunderbird/thunderbird-ios", make_pull(number=2), timeline, now)
+    heading = build_message(config, [ios], teams=[apple]).content()["body"].splitlines()[0]
+    assert heading == "⏰ 🍎 iOS stale PR reviews (1)"
 
 
 def test_unlabeled_prs_split_into_collaborators_and_community():
